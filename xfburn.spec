@@ -7,7 +7,7 @@ Version:	0.8.0
 Release:	1
 License:	GPLv2+
 Group:		Graphical desktop/Xfce
-URL:		https://www.xfce.org/projects/xfburn/
+URL:		https://docs.xfce.org/apps/xfburn/start
 Source0:	https://archive.xfce.org/src/apps/xfburn/%{url_ver}/%{name}-%{version}.tar.bz2
 BuildRequires:	autoconf
 BuildRequires:	automake
