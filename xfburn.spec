@@ -9,10 +9,7 @@ License:	GPLv2+
 Group:		Graphical desktop/Xfce
 URL:		https://docs.xfce.org/apps/xfburn/start
 Source0:	https://archive.xfce.org/src/apps/xfburn/%{url_ver}/%{name}-%{version}.tar.bz2
-BuildRequires:	autoconf
-BuildRequires:	automake
-BuildRequires:	libtool-base
-BuildRequires:	slibtool
+BuildRequires:	meson
 BuildRequires:	make
 BuildRequires:	pkgconfig(libxfce4ui-2)
 BuildRequires:	pkgconfig(exo-2)
@@ -36,19 +33,17 @@ libraries.It can blank CD-RWs, burn and create iso images,
 as well as burn personal compositions of data to either CD or DVD.
 
 %prep
-%setup -q
+%autosetup -p1
 
 %build
-%configure \
-	--disable-static \
-	--enable-gudev \
-	--enable-dbus \
-	--enable-gstreamer
+%meson	\
+		-Dgudev=enabled \
+		-Dgstreamer=enabled
 
-%make_build
+%meson_build
 
 %install
-%make_install
+%meson_install
 
 desktop-file-install \
     --add-only-show-in="XFCE" \
@@ -61,7 +56,7 @@ desktop-file-install \
 %find_lang %{name}
 
 %files  -f %{name}.lang
-%doc AUTHORS ChangeLog TODO README*
+%doc AUTHORS TODO README*
 %dir %{_datadir}/%{name}
 %{_bindir}/%{name}
 %{_datadir}/metainfo/org.xfce.xfburn.appdata.xml
